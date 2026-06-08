@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KlimaDom — klimatske naprave in toplotne črpalke s subvencijo</title>
+<meta name="description" content="Klimatske naprave in toplotne črpalke za vaš dom. Strokovno svetovanje, montaža in servis. Pomagamo pri pridobitvi subvencije Eko sklada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1f2e;
+    --ink-soft:#3a4d5c;
+    --paper:#f6f8f9;
+    --white:#ffffff;
+    --cool:#0b84c4;
+    --cool-deep:#075c8a;
+    --warm:#e8743b;
+    --line:#e2e8ec;
+    --shadow:0 18px 40px -20px rgba(15,31,46,.35);
+    --radius:18px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .accent{color:var(--cool)}
+  .warm{color:var(--warm)}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--ink);color:#cfe0ea;font-size:.85rem;
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:40px;flex-wrap:wrap}
+  .topbar a{color:#cfe0ea}
+  .topbar .right{display:flex;gap:22px;align-items:center}
+  .topbar a:hover{color:#fff}
+
+  /* ---------- Nav ---------- */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(246,248,249,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem}
+  .logo .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--cool),var(--cool-deep));
+    display:grid;place-items:center;color:#fff;font-size:1rem;
+    box-shadow:0 6px 14px -6px var(--cool-deep);
+  }
+  nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:.97rem}
+  nav a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s;color:var(--ink-soft)}
+  nav a:hover{color:var(--ink);border-color:var(--cool)}
+  .btn{
+    display:inline-block;background:var(--warm);color:#fff;font-weight:600;
+    padding:12px 22px;border-radius:999px;font-size:.95rem;border:none;cursor:pointer;
+    transition:.2s;box-shadow:0 10px 22px -12px var(--warm);
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn.ghost{background:transparent;color:var(--cool);border:1.5px solid var(--cool);box-shadow:none}
+  .btn.ghost:hover{background:var(--cool);color:#fff}
+  .nav-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:70px 0 90px}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(900px 500px at 78% -10%, rgba(11,132,196,.16), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(232,116,59,.12), transparent 55%);
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.82rem;
+    text-transform:uppercase;letter-spacing:.12em;color:var(--cool-deep);
+    background:rgba(11,132,196,.1);padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(2.4rem,4.6vw,3.7rem);margin-bottom:18px}
+  .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:34ch;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+  .stat strong{display:block;font-family:'Fraunces',serif;font-size:1.7rem;color:var(--ink)}
+  .stat span{font-size:.85rem;color:var(--ink-soft)}
+
+  .hero-visual{
+    position:relative;border-radius:24px;min-height:420px;
+    background:linear-gradient(150deg,#0b84c4,#075c8a 70%);
+    box-shadow:var(--shadow);overflow:hidden;color:#fff;
+  }
+  .hero-visual .badge{
+    position:absolute;top:22px;left:22px;background:rgba(255,255,255,.16);
+    backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-size:.8rem;font-weight:600;
+  }
+  .unit{
+    position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);
+    width:78%;height:90px;border-radius:14px;background:rgba(255,255,255,.95);
+    box-shadow:0 20px 40px -18px rgba(0,0,0,.5);
+  }
+  .unit::before{content:"";position:absolute;left:0;bottom:14px;width:100%;height:5px;background:repeating-linear-gradient(90deg,#dfe7ec 0 7px,transparent 7px 13px)}
+  .unit .led{position:absolute;right:16px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 4px rgba(232,116,59,.3)}
+  .breeze{position:absolute;left:0;right:0;top:42%;height:50%;
+    background:repeating-linear-gradient(115deg,rgba(255,255,255,.16) 0 2px,transparent 2px 26px);
+    animation:flow 5s linear infinite;mask:linear-gradient(180deg,#000,transparent)}
+  @keyframes flow{to{background-position:120px 0}}
+  .hero-visual .temp{position:absolute;bottom:24px;left:24px;font-family:'Fraunces',serif;font-size:2.6rem;font-weight:700}
+  .hero-visual .temp small{font-size:1rem;opacity:.8;font-family:'Outfit',sans-serif}
+
+  /* ---------- Section base ---------- */
+  section{padding:80px 0}
+  .sec-head{max-width:60ch;margin-bottom:46px}
+  .sec-head .eyebrow{margin-bottom:14px}
+  .sec-head h2{font-size:clamp(2rem,3.4vw,2.7rem);margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft);font-size:1.08rem}
+
+  /* ---------- Products ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;transition:.25s;position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+  .card .ico{width:54px;height:54px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;font-size:1.5rem}
+  .card.cool .ico{background:rgba(11,132,196,.12);color:var(--cool-deep)}
+  .card.heat .ico{background:rgba(232,116,59,.14);color:var(--warm)}
+  .card h3{font-size:1.5rem;margin-bottom:10px}
+  .card p{color:var(--ink-soft);margin-bottom:18px}
+  .card ul{list-style:none;margin-bottom:22px}
+  .card li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem;color:var(--ink-soft)}
+  .card li::before{content:"✓";color:var(--cool);font-weight:700;margin-right:10px}
+  .card .arrow{font-weight:600;color:var(--cool);display:inline-flex;gap:6px;align-items:center}
+  .card .arrow:hover{gap:11px;transition:.2s}
+
+  /* product type chips */
+  .types{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+  .chip{background:var(--white);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:.2s}
+  .chip:hover{border-color:var(--cool);color:var(--cool)}
+
+  /* ---------- Subsidy band ---------- */
+  .subsidy{background:linear-gradient(135deg,var(--ink),#16344a);color:#eaf2f7}
+  .subsidy .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+  .subsidy h2{color:#fff;font-size:clamp(2rem,3.4vw,2.6rem);margin-bottom:16px}
+  .subsidy p{color:#bcd0dd;margin-bottom:14px}
+  .subsidy .eyebrow{background:rgba(232,116,59,.18);color:#ffc9ad}
+  .calc{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);padding:30px;backdrop-filter:blur(6px);
+  }
+  .calc .big{font-family:'Fraunces',serif;font-size:3rem;font-weight:700;color:#fff;line-height:1}
+  .calc .big span{font-size:1.2rem;color:var(--warm)}
+  .calc p{font-size:.9rem;margin:10px 0 20px}
+
+  /* ---------- Values ---------- */
+  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .value{text-align:left}
+  .value .n{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--cool);font-weight:700;margin-bottom:8px}
+  .value h3{font-size:1.15rem;margin-bottom:6px}
+  .value p{font-size:.92rem;color:var(--ink-soft)}
+
+  /* ---------- Services / steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .step{position:relative;padding:26px 22px;border-left:1px solid var(--line)}
+  .step:first-child{border-left:none}
+  .step .num{
+    width:42px;height:42px;border-radius:50%;background:var(--cool);color:#fff;
+    display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;margin-bottom:16px;
+  }
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .step p{font-size:.92rem;color:var(--ink-soft)}
+
+  /* ---------- Contact ---------- */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .contact-info h2{font-size:clamp(2rem,3vw,2.5rem);margin-bottom:18px}
+  .contact-info p{color:var(--ink-soft);margin-bottom:26px;max-width:42ch}
+  .info-row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .info-row .ico{width:42px;height:42px;border-radius:11px;background:rgba(11,132,196,.1);color:var(--cool-deep);display:grid;place-items:center;flex-shrink:0}
+  .info-row strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);font-weight:600}
+  .info-row span{font-size:1.05rem;font-weight:500}
+  form{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  .field{margin-bottom:16px}
+  label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--ink-soft)}
+  input,textarea,select{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;
+    font-family:inherit;font-size:.97rem;background:var(--paper);transition:.2s;
+  }
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cool);background:#fff;box-shadow:0 0 0 3px rgba(11,132,196,.12)}
+  textarea{resize:vertical;min-height:96px}
+  form .btn{width:100%;margin-top:6px}
+  .form-note{font-size:.78rem;color:var(--ink-soft);margin-top:12px;text-align:center}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#aebfca;padding:60px 0 28px;font-size:.92rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+  footer h4{color:#fff;font-family:'Outfit',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+  footer ul{list-style:none}
+  footer li{padding:5px 0}
+  footer a:hover{color:#fff}
+  .foot-logo{font-family:'Fraunces',serif;color:#fff;font-size:1.5rem;font-weight:700;margin-bottom:14px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#7f93a1}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:900px){
+    .hero .wrap,.subsidy .wrap,.contact .wrap{grid-template-columns:1fr}
+    .grid2,.values,.steps{grid-template-columns:1fr 1fr}
+    .step{border-left:none;border-top:1px solid var(--line);padding-left:0}
+    .step:first-child{border-top:none}
+    nav ul{display:none}
+    .nav-toggle{display:block}
+    nav.open ul{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--white);padding:20px 24px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+    .hero-visual{min-height:320px}
+  }
+  @media(max-width:560px){
+    .grid2,.values,.steps{grid-template-columns:1fr}
+    .topbar .right{gap:14px}
+    .hero-cta{flex-direction:column;align-items:stretch}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <span>Pooblaščeni partner Eko sklada · Brezplačen ogled na terenu</span>
+    <div class="right">
+      <a href="tel:+38612345678">☎ 01 234 56 78</a>
+      <a href="mailto:info@klimadom.si">✉ info@klimadom.si</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><span class="mark">❄</span> KlimaDom</a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#klime">Klimatske naprave</a></li>
+        <li><a href="#crpalke">Toplotne črpalke</a></li>
+        <li><a href="#subvencija">Subvencija</a></li>
+        <li><a href="#servis">Servis</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a href="#kontakt" class="btn">Želim ponudbo</a>
+    <button class="nav-toggle" aria-label="Meni" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">❄ Hlajenje &nbsp;·&nbsp; 🔥 Ogrevanje</span>
+      <h1>Idealna temperatura v vašem domu. <span class="accent">Skozi vse leto.</span></h1>
+      <p class="lead">Klimatske naprave in toplotne črpalke z energetsko najučinkovitejšo invertersko tehnologijo. S svetovanjem, montažo in subvencijo.</p>
+      <div class="hero-cta">
+        <a href="#kontakt" class="btn">Pridobi brezplačno ponudbo</a>
+        <a href="#crpalke" class="btn ghost">Spoznaj toplotne črpalke</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>2.500+</strong><span>vgrajenih sistemov</span></div>
+        <div class="stat"><strong>1 : 4,8</strong><span>razmerje COP</span></div>
+        <div class="stat"><strong>5 let</strong><span>garancije</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <span class="badge">Inverter · A+++</span>
+      <div class="unit"><span class="led"></span></div>
+      <div class="breeze"></div>
+      <div class="temp">21°<small> udobje</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="klime">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Naša ponudba</span>
+      <h2>Dve rešitvi za udobje doma</h2>
+      <p>Ne glede na to, ali iščete učinkovito hlajenje poleti ali celovit ogrevalni sistem za vse leto — svetujemo vam pravo napravo za vaš prostor in proračun.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card cool">
+        <div class="ico">❄</div>
+        <h3>Klimatske naprave</h3>
+        <p>Stenske, talne, stropne in kanalske enote z visoko sezonsko učinkovitostjo. Tiho delovanje in pametni nadzor prek aplikacije.</p>
+        <ul>
+          <li>DC inverter za nizko porabo energije</li>
+          <li>Hlajenje, ogrevanje in razvlaževanje</li>
+          <li>Filtracija zraka in zmanjšanje vlage</li>
+          <li>Upravljanje prek pametnega telefona</li>
+        </ul>
+        <a href="#kontakt" class="arrow">Izberi klimo →</a>
+      </div>
+
+      <div class="card heat" id="crpalke">
+        <div class="ico">🔥</div>
+        <h3>Toplotne črpalke</h3>
+        <p>Celovit sistem ogrevanja prostorov in priprave tople sanitarne vode. Iz 1 kW električne energije pridobite preko 4 kW toplote.</p>
+        <ul>
+          <li>Zrak–voda sistemi (split in monoblok)</li>
+          <li>Priprava tople vode z integriranim bojlerjem</li>
+          <li>Primerno za radiatorje in talno gretje</li>
+          <li>Tiho in okolju prijazno delovanje</li>
+        </ul>
+        <a href="#kontakt" class="arrow">Izberi črpalko →</a>
+      </div>
+    </div>
+
+    <div class="types">
+      <span class="chip">Stenske klime</span>
+      <span class="chip">Talne klime</span>
+      <span class="chip">Stropne klime</span>
+      <span class="chip">Kanalske klime</span>
+      <span class="chip">Multi-split sistemi</span>
+      <span class="chip">Monoblok črpalke</span>
+      <span class="chip">Split črpalke</span>
+      <span class="chip">Centralna klimatizacija</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUBSIDY ============ -->
+<section class="subsidy" id="subvencija">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Eko sklad</span>
+      <h2>Do ogrevalnega sistema ceneje — s subvencijo</h2>
+      <p>Lastniki stanovanjskih stavb lahko za zamenjavo starega ogrevalnega sistema s toplotno črpalko pridobijo nepovratna sredstva Eko sklada, po potrebi pa tudi kredit s subvencionirano obrestno mero.</p>
+      <p>Pomagamo vam pri celotni dokumentaciji: od ocene primernosti, izračuna prihranka do oddaje vloge na javni poziv.</p>
+      <a href="#kontakt" class="btn" style="margin-top:12px">Preveri upravičenost</a>
+    </div>
+    <div class="calc">
+      <div class="big">do 50%<span> investicije</span></div>
+      <p>Okvirna višina nepovratnih sredstev za zamenjavo ogrevalnega sistema s toplotno črpalko v stanovanjski stavbi.</p>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <div class="stat"><strong style="color:#fff;font-family:'Fraunces',serif;font-size:1.5rem;display:block">~ 700 €</strong><span style="color:#bcd0dd;font-size:.82rem">letni prihranek pri ogrevanju</span></div>
+        <div class="stat"><strong style="color:#fff;font-family:'Fraunces',serif;font-size:1.5rem;display:block">7 let</strong><span style="color:#bcd0dd;font-size:.82rem">možnost obročnega odplačila</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Zakaj KlimaDom</span>
+      <h2>Razmišljamo dolgoročno</h2>
+      <p>S kakovostnimi napravami, strokovnim svetovanjem in zanesljivim servisom ustvarjamo zadovoljstvo strank — in dolgoletna partnerstva.</p>
+    </div>
+    <div class="values">
+      <div class="value"><div class="n">01</div><h3>Strokovnost</h3><p>Certificirani monterji in stalna izobraževanja na področju hlajenja in ogrevanja.</p></div>
+      <div class="value"><div class="n">02</div><h3>Zanesljivost</h3><p>Dogovorjeni roki, jasne ponudbe brez skritih stroškov in odzivna podpora.</p></div>
+      <div class="value"><div class="n">03</div><h3>Učinkovitost</h3><p>Naprave z visokim razredom energijske učinkovitosti za nizke obratovalne stroške.</p></div>
+      <div class="value"><div class="n">04</div><h3>Poprodaja</h3><p>Redni servis in vzdrževanje, da naprave dolgoročno delujejo brezhibno.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS / SERVICE ============ -->
+<section id="servis" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Kako poteka</span>
+      <h2>Od povpraševanja do montaže v štirih korakih</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Povpraševanje</h3><p>Pustite kontakt ali pokličete. Spoznamo vaše potrebe in prostor.</p></div>
+      <div class="step"><div class="num">2</div><h3>Ogled in ponudba</h3><p>Brezplačen ogled na terenu in jasna ponudba s priporočenim sistemom.</p></div>
+      <div class="step"><div class="num">3</div><h3>Subvencija</h3><p>Uredimo dokumentacijo in oddajo vloge na Eko sklad, kjer ste upravičeni.</p></div>
+      <div class="step"><div class="num">4</div><h3>Montaža in servis</h3><p>Strokovna vgradnja, zagon naprave in dogovor o rednem vzdrževanju.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="contact-info">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Povejte nam o svojem prostoru</h2>
+      <p>Pošljite povpraševanje in pripravili vam bomo neobvezujočo ponudbo. Odgovorimo praviloma v enem delovnem dnevu.</p>
+
+      <div class="info-row"><span class="ico">☎</span><div><strong>Telefon</strong><span>01 234 56 78</span></div></div>
+      <div class="info-row"><span class="ico">✉</span><div><strong>E-pošta</strong><span>info@klimadom.si</span></div></div>
+      <div class="info-row"><span class="ico">⌖</span><div><strong>Naslov</strong><span>Industrijska cesta 12, 1000 Ljubljana</span></div></div>
+      <div class="info-row"><span class="ico">⏱</span><div><strong>Delovni čas</strong><span>Pon–Pet, 8.00–16.00</span></div></div>
+    </div>
+
+    <form onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Hvala! (demo)';">
+      <div class="field">
+        <label for="ime">Ime in priimek</label>
+        <input id="ime" type="text" placeholder="Janez Novak" required>
+      </div>
+      <div class="field">
+        <label for="email">E-pošta</label>
+        <input id="email" type="email" placeholder="janez@primer.si" required>
+      </div>
+      <div class="field">
+        <label for="tip">Kaj vas zanima?</label>
+        <select id="tip">
+          <option>Klimatska naprava</option>
+          <option>Toplotna črpalka</option>
+          <option>Subvencija Eko sklada</option>
+          <option>Servis obstoječe naprave</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sporocilo">Sporočilo</label>
+        <textarea id="sporocilo" placeholder="Na kratko opišite prostor in želje..."></textarea>
+      </div>
+      <button type="submit" class="btn">Pošlji povpraševanje</button>
+      <p class="form-note">Z oddajo se strinjate z obdelavo podatkov za namen priprave ponudbe.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">❄ KlimaDom</div>
+        <p style="max-width:32ch">Vaša izbira za hlajenje in ogrevanje doma. Klimatske naprave in toplotne črpalke s strokovnim svetovanjem in servisom.</p>
+      </div>
+      <div>
+        <h4>Izdelki</h4>
+        <ul>
+          <li><a href="#klime">Klimatske naprave</a></li>
+          <li><a href="#crpalke">Toplotne črpalke</a></li>
+          <li><a href="#klime">Multi-split sistemi</a></li>
+          <li><a href="#klime">Centralna klimatizacija</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Storitve</h4>
+        <ul>
+          <li><a href="#servis">Montaža</a></li>
+          <li><a href="#servis">Servis in vzdrževanje</a></li>
+          <li><a href="#subvencija">Subvencija Eko sklad</a></li>
+          <li><a href="#kontakt">Naročilo ogleda</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="tel:+38612345678">01 234 56 78</a></li>
+          <li><a href="mailto:info@klimadom.si">info@klimadom.si</a></li>
+          <li>Industrijska cesta 12</li>
+          <li>1000 Ljubljana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 KlimaDom d.o.o. · Demonstracijska stran</span>
+      <span>Pravica do varstva podatkov · Pogoji uporabe</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ n8n Chat Widget (Hydra) ============ -->
+<div id="n8n-chat"></div>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+createChat({
+	webhookUrl: 'https://n8n.hydra-automations.com/webhook/5202e318-5fc1-4a11-9d74-1769bb9e73fe/chat',
+	webhookConfig: {
+		method: 'POST',
+		headers: {}
+	},
+	target: '#n8n-chat',
+	mode: 'window',
+	chatInputKey: 'chatInput',
+	chatSessionKey: 'sessionId',
+	loadPreviousSession: true,
+	metadata: {},
+	showWelcomeScreen: false,
+	defaultLanguage: 'en',
+	initialMessages: [
+		'Se zanimate za toplotno črpalko ali klimo?',
+		'Preko mene lahko tudi rezervirate termin 😊'
+	],
+	i18n: {
+		en: {
+			title: 'Živjo! 👋',
+			subtitle: "Sem AI asistentka AIRA",
+			footer: '',
+			getStarted: 'Nov pogovor',
+			inputPlaceholder: 'Vaše vprašanje...',
+		},
+	},
+	enableStreaming: false,
+});
+</script>
+
+<style>
+:root {
+	/* Colors */
+	--chat--color--primary: #C75D3F;              /* Terracotta — accent, send icon, user bubble */
+	--chat--color--primary-shade-50: #B04F33;     /* Terracotta Hover */
+	--chat--color--primary--shade-100: #A24528;   /* Terracotta Deep — active */
+	--chat--color--secondary: #1A2B47;            /* Deep Navy — bot text, primary buttons */
+	--chat--color-secondary-shade-50: #243653;    /* Navy Deep — button hover */
+	--chat--color-white: #FAFAF7;                 /* Off-White — bot bubble, header text */
+	--chat--color-light: #F2EFE7;                 /* Cream — body & footer background */
+	--chat--color-light-shade-50: #E4E5E5;        /* Hairline — window border */
+	--chat--color-light-shade-100: #C9CCD0;       /* Line */
+	--chat--color-medium: #C9CCD0;                /* Line */
+	--chat--color-dark: #101D31;                  /* Navy Ink — header background */
+	--chat--color-disabled: #EECFC5;              /* Terra Pale — disabled */
+	--chat--color-typing: #7F8896;                /* Muted — typing indicator */
+
+	/* Base Layout */
+	--chat--spacing: 1rem;
+	--chat--border-radius: 0.75rem;               /* softened from 0.25rem */
+	--chat--transition-duration: 0.15s;
+	--chat--font-family:                          /* Outfit (brand) with system fallbacks */
+		'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+		'Helvetica Neue', sans-serif;
+
+	/* Window Dimensions */
+	--chat--window--width: 400px;
+	--chat--window--height: 600px;
+	--chat--window--bottom: var(--chat--spacing);
+	--chat--window--right: var(--chat--spacing);
+	--chat--window--z-index: 9999;
+	--chat--window--border: 1px solid var(--chat--color-light-shade-50);  /* Hairline */
+	--chat--window--border-radius: var(--chat--border-radius);
+	--chat--window--margin-bottom: var(--chat--spacing);
+
+	/* Header Styles */
+	--chat--header-height: auto;
+	--chat--header--padding: 1.5rem 1.25rem;
+	--chat--header--background: var(--chat--color-dark);   /* Navy Ink #101D31 */
+	--chat--header--color: var(--chat--color-light);       /* Cream #F2EFE7 */
+	--chat--header--border-top: none;
+	--chat--header--border-bottom: none;
+	--chat--header--border-left: none;
+	--chat--header--border-right: none;
+	--chat--heading--font-size: 1.8em;
+	--chat--subtitle--font-size: 1.5em;
+	--chat--subtitle--line-height: 1.0;
+
+	/* Message Styles */
+	--chat--message--font-size: 1rem;
+	--chat--message--padding: var(--chat--spacing);
+	--chat--message--border-radius: var(--chat--border-radius);
+	--chat--message-line-height: 1.5;
+	--chat--message--margin-bottom: calc(var(--chat--spacing) * 1);
+	--chat--message--bot--background: var(--chat--color-white);       /* Off-White #FAFAF7 */
+	--chat--message--bot--color: var(--chat--color--secondary);       /* Deep Navy #1A2B47 */
+	--chat--message--bot--border: none;
+	--chat--message--user--background: var(--chat--color--primary);   /* Terracotta #C75D3F */
+	--chat--message--user--color: var(--chat--color-white);           /* Off-White #FAFAF7 */
+	--chat--message--user--border: none;
+	--chat--message--pre--background: rgba(0, 0, 0, 0.05);
+	--chat--messages-list--padding: var(--chat--spacing);
+
+	/* Toggle Button (floating bubble) */
+	--chat--toggle--size: 64px;
+	--chat--toggle--width: var(--chat--toggle--size);
+	--chat--toggle--height: var(--chat--toggle--size);
+	--chat--toggle--border-radius: 50%;                                       /* fully round */
+  --chat--toggle--background: var(--chat--color--primary);                  /* Terracotta */
+  --chat--toggle--hover--background: var(--chat--color--primary-shade-50);  /* Terracotta Hover */
+  --chat--toggle--active--background: var(--chat--color--primary--shade-100); /* Terracotta Deep */
+	--chat--toggle--color: var(--chat--color-white);                          /* Off-White */
+
+	/* Input Area */
+	--chat--textarea--height: 35px;
+	--chat--textarea--max-height: 30rem;
+	--chat--input--font-size: inherit;
+	--chat--input--border: 0;
+	--chat--input--border-radius: 0;
+	--chat--input--padding: 0.8rem;
+	--chat--input--background: var(--chat--color-white);   /* Off-White */
+	--chat--input--text-color: initial;
+	--chat--input--line-height: 1.5;
+	--chat--input--placeholder--font-size: var(--chat--input--font-size);
+	--chat--input--border-active: 0;
+	--chat--input--left--panel--width: 2rem;
+
+	/* Button Styles — primary uses Terracotta, hover Terracotta Hover */
+	--chat--button--padding: calc(var(--chat--spacing) * 5 / 8) var(--chat--spacing);
+	--chat--button--border-radius: var(--chat--border-radius);
+	--chat--button--font-size: 1rem;
+	--chat--button--line-height: 1;
+	--chat--button--color--primary: var(--chat--color-light);                       /* Cream text */
+	--chat--button--background--primary: var(--chat--color--primary);               /* Terracotta */
+	--chat--button--border--primary: none;
+	--chat--button--color--primary--hover: var(--chat--color-light);                /* Cream */
+	--chat--button--background--primary--hover: var(--chat--color--primary-shade-50); /* Terracotta Hover */
+	--chat--button--border--primary--hover: none;
+	--chat--button--color--primary--disabled: var(--chat--color-light);             /* Cream */
+	--chat--button--background--primary--disabled: #EECFC5;                         /* Terra Pale */
+	--chat--button--border--primary--disabled: none;
+	--chat--button--color--secondary: var(--chat--color-light);                     /* Cream */
+	--chat--button--background--secondary: #7F8896;                                 /* Muted */
+	--chat--button--border--secondary: none;
+	--chat--button--color--secondary--hover: var(--chat--color-light);              /* Cream */
+	--chat--button--background--secondary--hover: #33415A;                          /* Slate */
+	--chat--button--border--secondary--hover: none;
+	--chat--button--color--secondary--disabled: var(--chat--color-light);           /* Cream */
+	--chat--button--background--secondary--disabled: #C9CCD0;                       /* Line */
+	--chat--button--border--secondary--disabled: none;
+	--chat--close--button--color-hover: var(--chat--color--primary);                /* Terracotta */
+
+	/* Send and File Buttons */
+	--chat--input--send--button--background: var(--chat--color-white);              /* Off-White */
+	--chat--input--send--button--color: var(--chat--color--primary);                /* Terracotta */
+	--chat--input--send--button--background-hover: var(--chat--color-white);        /* Off-White */
+	--chat--input--send--button--color-hover: var(--chat--color--primary-shade-50); /* Terracotta Hover */
+	--chat--input--file--button--background: var(--chat--color-white);              /* Off-White */
+	--chat--input--file--button--color: var(--chat--color--primary);                /* Terracotta */
+	--chat--input--file--button--background-hover: var(--chat--input--file--button--background);
+	--chat--input--file--button--color-hover: var(--chat--color--primary-shade-50); /* Terracotta Hover */
+	--chat--files-spacing: 0.25rem;
+
+	/* Body and Footer */
+	--chat--body--background: var(--chat--color-light);    /* Cream #F2EFE7 */
+	--chat--footer--background: var(--chat--color-light);  /* Cream #F2EFE7 */
+	--chat--footer--color: var(--chat--color--secondary);  /* Deep Navy #1A2B47 */
+}
+
+/* ============================================================
+   Custom behaviour & polish
+   ============================================================ */
+
+/* Pulse the chat toggle button every 10 seconds — Terracotta ring */
+.chat-window-toggle {
+	animation: chat-toggle-pulse 10s ease-in-out infinite;
+}
+@keyframes chat-toggle-pulse {
+0%, 90%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--chat--color--primary);   /* Terracotta */
+}
+	93% {
+		transform: scale(1.15);
+		box-shadow: 0 0 0 12px transparent;
+	}
+	96% {
+		transform: scale(1);
+		box-shadow: 0 0 0 20px transparent;
+	}
+}
+.chat-window-toggle:hover {
+	animation-play-state: paused;
+}
+
+/* Header typography — tighter, more refined */
+.chat-header p {
+	margin: 0;
+	font-size: 1.15rem;
+	line-height: 1.3;
+	color: var(--chat--header--color);   /* Cream on Navy Ink */
+	font-weight: inherit;
+}
+.chat-header h1 {
+	margin: 0;
+	line-height: 1.3;
+}
+
+/* Window shadow — subtle navy-tinted depth */
+.chat-window {
+	box-shadow:
+		0 10px 40px rgba(26, 43, 71, 0.15),   /* Deep Navy @ 15% */
+		0 2px 8px rgba(26, 43, 71, 0.08);     /* Deep Navy @ 8% */
+}
+</style>
+<!-- /n8n Chat Widget (Hydra) -->
+
+</body>
+</html>
